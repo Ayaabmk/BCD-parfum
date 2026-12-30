@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#190305">
+  <title>BCD Parfums — Un parfum, une émotion.</title>
+  <meta name="description" content="Explore les 20 extraits de parfum BCD de 50 ml. Cinq familles olfactives, un quiz pour trouver ton parfum et une sélection à partager.">
+  <link rel="icon" href="bcd.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/cormorant.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/cormorant-italique.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="images/fruit.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <script src="parfums.js" defer></script>
+  <script src="bcd.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="monogramme" viewBox="0 0 184 73"><path fill-rule="evenodd" d="M1 1h28.2C44.7 1 54 8 54 19.8c0 7.3-3.3 12.1-9.2 15.1C52.4 37.2 57 43 57 51.5 57 64.4 47.1 72 31.7 72H12V57.8h18.6c6.5 0 10.1-2.6 10.1-7.5 0-5.3-3.9-7.8-10.7-7.8H1zm15.7 13.8v14h11.5c6.4 0 9.9-2.6 9.9-7.1 0-4.6-3.4-6.9-9.8-6.9zM117 1v25h-15.5v-10H98c-13 0-21.1 7.8-21.1 20.5S85 57 98.2 57H117v15H98C75 72 60.5 57.8 60.5 36.5S75 1 98 1zm8.3 0H145c22.6 0 37.5 14.3 37.5 35.5S167.6 72 145 72h-19.7V47h15.5v10h4c13.1 0 21.3-7.8 21.3-20.5S157.9 16 144.8 16h-4v10h-15.5z"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.7 4.95a5.53 5.53 0 0 0-7.82 0L12 5.83l-.88-.88a5.53 5.53 0 0 0-7.82 7.82L12 21.1l8.7-8.33a5.53 5.53 0 0 0 0-7.82Z"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.9"/><path d="m16.6 16.6 5.15 5.15"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="glow" viewBox="0 0 26 26"><path d="M10.5 5.5C9.4 12.4 8.3 13.5 2 14.7c6.3 1 7.5 2.4 8.5 9.1 1.1-6.7 2.1-8 8.6-9.1-6.5-1.2-7.5-2.3-8.6-9.2ZM20.5 1v8m-4-4h8M20.5 19v5M18 21.5h5"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><circle cx="18.2" cy="5.1" r="3.15"/><circle cx="5.4" cy="12" r="3.15"/><circle cx="18.2" cy="18.9" r="3.15"/><path d="M8.2 10.5 15.45 6.6M8.2 13.5l7.25 3.9"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4.8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8.5a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m3.5 12 5.6 5.6 11.5-11.4"/></symbol>
+    <symbol id="flower" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.25"><ellipse cx="24" cy="24" rx="7.2" ry="22" transform="rotate(0 24 24)"/><ellipse cx="24" cy="24" rx="7.2" ry="22" transform="rotate(30 24 24)"/><ellipse cx="24" cy="24" rx="7.2" ry="22" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="7.2" ry="22" transform="rotate(90 24 24)"/><ellipse cx="24" cy="24" rx="7.2" ry="22" transform="rotate(120 24 24)"/><ellipse cx="24" cy="24" rx="7.2" ry="22" transform="rotate(150 24 24)"/></g></symbol>
+  </svg>
+  <a class="skip" href="#collection">Aller aux parfums</a>
+  <header id="header">
+    <div class="wrap head">
+      <button class="menu-key icon-btn" aria-label="Ouvrir le menu" data-action="menu"><svg class="icon"><use href="#menu"/></svg></button>
+      <a href="#accueil" class="brand" aria-label="BCD Parfums, accueil"><svg aria-hidden="true" viewBox="0 0 184 73"><use href="#monogramme"/></svg></a>
+      <nav class="head-links" aria-label="Navigation principale">
+        <a href="#accueil" aria-current="location">Accueil</a>
+        <a href="#familles">Les familles</a>
+        <a href="#collection">La collection</a>
+        <button data-action="quiz">Quiz olfactif</button>
+      </nav>
+      <div class="head-tools">
+        <button class="icon-btn" data-action="search" aria-label="Rechercher un parfum"><svg class="icon"><use href="#search"/></svg></button>
+        <span class="divider"></span>
+        <button class="selection-key" data-action="selection" aria-label="Ma sélection"><svg class="icon"><use href="#heart"/></svg><span>Ma sélection</span><b data-count hidden>0</b></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="accueil" aria-labelledby="titre" aria-roledescription="carrousel">
+      <div class="scenes" aria-hidden="true">
+        <div class="scene current" data-scene="0"><img src="images/fruit.webp" width="1672" height="941" alt="" fetchpriority="high" draggable="false"></div>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <div class="kicker hero-kicker"><span class="rule"></span>Extraits de parfum <i></i> 50 ml</div>
+          <h1 id="titre">Un parfum,<br><em>une émotion.</em></h1>
+          <div class="hero-cta">
+            <a class="btn cream" href="#collection" data-action="all">Découvrir la collection</a>
+            <button class="quiz-link" data-action="quiz"><svg class="icon" aria-hidden="true"><use href="#glow"/></svg><span class="long">Trouver mon parfum</span><span class="short">Le quiz</span></button>
+          </div>
+        </div>
+        <button class="hit" type="button" aria-label="Découvrir Attrape Rêve" data-action="featured" tabindex="-1"></button>
+        <div class="hero-bottom">
+          <div class="pager">
+            <button class="circle" aria-label="Parfum précédent" data-action="prev"><svg class="icon"><use href="#prev"/></svg></button>
+            <button class="circle" aria-label="Parfum suivant" data-action="next"><svg class="icon"><use href="#next"/></svg></button>
+            <div class="progress" aria-hidden="true"><span id="current">01</span><div class="rail"><i></i></div><span>05</span></div>
+          </div>
+          <button class="feature" data-action="featured">
+            <span class="feature-copy" aria-live="polite" aria-atomic="true"><strong>Attrape Rêve</strong><small>Famille fruitée</small></span>
+            <span class="circle"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="familles" aria-label="Les cinq familles olfactives"></section>
+    <section class="wrap collection" id="collection" aria-labelledby="titre-collection">
+      <div class="collection-head">
+        <h2 id="titre-collection">La collection<sup id="total">20</sup></h2>
+        <div class="catalog-tools">
+          <div class="input-wrap"><svg class="icon"><use href="#search"/></svg><input id="filtre" autocomplete="off" type="search" aria-label="Chercher dans la collection" placeholder="Rechercher">
+          </div>
+          <label class="filter"><svg class="icon"><use href="#sliders"/></svg><select id="family-select" aria-label="Filtrer par famille"><option value="">Toutes les familles</option></select><svg class="icon"><use href="#down"/></svg></label>
+        </div>
+      </div>
+      <div class="catalog-line" id="catalog-line" hidden></div>
+      <div id="grid" class="grid"></div>
+      <div id="more-wrap" hidden><button type="button" data-action="more" class="btn outline">Voir les autres parfums</button></div>
+      <p class="sr" id="result-count" role="status"></p>
+    </section>
+    <section class="quiz-banner" id="quiz" aria-labelledby="quiz-title">
+      <div class="quiz-photo"><img loading="lazy" src="images/signature.webp" width="1536" height="1024" alt="Un geste de parfum BCD dans la lumière du soir"></div>
+      <div class="quiz-info">
+        <svg class="flower" aria-hidden="true"><use href="#flower"/></svg>
+        <h2 id="quiz-title">Quel parfum<br><em>te ressemble&nbsp;?</em></h2>
+        <p>Trois questions pour trouver les deux extraits qui te correspondent le mieux.</p>
+        <button class="btn cream" data-action="quiz">Faire le quiz olfactif</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <a href="#accueil" class="brand" aria-label="BCD Parfums, retour en haut"><svg aria-hidden="true" viewBox="0 0 184 73"><use href="#monogramme"/></svg></a>
+      <nav aria-label="Pied de page"><a href="#familles">Les familles</a><a href="#collection">La collection</a><button data-action="quiz">Quiz olfactif</button><button data-action="selection">Ma sélection</button></nav>
+      <button data-action="guide" class="guide-key">À propos des extraits</button>
+    </div>
+    <div class="wrap copyright"><span>© BCD Parfums</span><span>Un parfum, une émotion.</span></div>
+  </footer>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="dialog-shell">
+      <button id="close" class="icon-btn" aria-label="Fermer" data-action="close"><svg class="icon"><use href="#cross"/></svg></button>
+      <div id="view"></div>
+    </div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <noscript>Active JavaScript pour parcourir les parfums, faire le quiz et composer ta sélection.</noscript>
+</body>
+</html>
